@@ -18,8 +18,5 @@ int executar_benchmark(const int dados[], size_t quantidade,
                        ResultadoBenchmark resultados[QUANTIDADE_TESTES]);
 void apresentar_resultados(
     const ResultadoBenchmark resultados[QUANTIDADE_TESTES]);
-int salvar_resultados_csv(
-    const char *caminho,
-    const ResultadoBenchmark resultados[QUANTIDADE_TESTES]);
 
 #endif

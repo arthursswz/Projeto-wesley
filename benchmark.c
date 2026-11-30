@@ -107,29 +107,3 @@ void apresentar_resultados(const ResultadoBenchmark resultados[QUANTIDADE_TESTES
                resultados[i].heap_valido ? "" : " [INVÁLIDO]");
     }
 }
-
-int salvar_resultados_csv(
-    const char *caminho,
-    const ResultadoBenchmark resultados[QUANTIDADE_TESTES])
-{
-    FILE *arquivo = fopen(caminho, "w");
-    if (arquivo == NULL) {
-        fprintf(stderr, "Erro: não foi possível criar '%s'.\n", caminho);
-        return 0;
-    }
-
-    fprintf(arquivo, "elementos,insertion_sort_s,heap_sort_s,insertion_valido,heap_valido\n");
-    for (size_t i = 0; i < QUANTIDADE_TESTES; ++i) {
-        fprintf(arquivo, "%zu,%.9f,%.9f,%s,%s\n",
-                resultados[i].quantidade,
-                resultados[i].tempo_insertion,
-                resultados[i].tempo_heap,
-                resultados[i].insertion_valido ? "sim" : "nao",
-                resultados[i].heap_valido ? "sim" : "nao");
-    }
-    if (fclose(arquivo) != 0) {
-        fprintf(stderr, "Erro ao finalizar o arquivo CSV '%s'.\n", caminho);
-        return 0;
-    }
-    return 1;
-}

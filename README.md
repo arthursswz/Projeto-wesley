@@ -12,7 +12,6 @@ O projeto utiliza um conjunto de 100.000 números inteiros e realiza testes com 
 - Realizar benchmarks com diferentes tamanhos de entrada.
 - Medir e comparar o tempo de execução dos algoritmos.
 - Validar os resultados das ordenações.
-- Exportar os resultados para um arquivo CSV.
 
 ## Tecnologias e recursos utilizados
 
@@ -40,11 +39,8 @@ Projeto-wesley/
 ├── benchmark.c
 ├── benchmark.h
 │
-├── dados/
-│   └── numeros.txt
-│
-└── resultados/
-    └── benchmark.csv
+└── dados/
+    └── numeros.txt
 ```
 
 ### Responsabilidade dos arquivos
@@ -151,13 +147,7 @@ Os resultados são armazenados na estrutura `ResultadoBenchmark`, que contém:
 - Indicador de validade do Insertion Sort.
 - Indicador de validade do Heap Sort.
 
-Os resultados podem ser apresentados no terminal e exportados para um arquivo CSV.
-
-O arquivo de saída utilizado é:
-
-```text
-resultados/benchmark.csv
-```
+Os resultados são apresentados no terminal ao final da execução dos testes.
 
 ## Complexidade dos algoritmos
 
@@ -235,12 +225,11 @@ gcc -std=c11 -Wall -Wextra -O2 main.c dados.c insertion_sort.c heap_sort.c bench
 
 Ao iniciar, o programa apresenta um menu para executar o benchmark ou encerrar a aplicação.
 
-Após a execução dos testes, os resultados são apresentados no terminal, com a opção de exportação para CSV.
+Após a execução dos testes, os resultados são apresentados no terminal.
 
 **Pré-requisitos:**
 - GCC instalado.
 - Arquivo `dados/numeros.txt` disponível.
-- Diretório `resultados/` criado para receber o CSV.
 
 ## Conceitos de C trabalhados
 
@@ -269,7 +258,6 @@ Durante o desenvolvimento, foram aplicados conceitos importantes da linguagem:
 - [x] Medição do tempo de execução.
 - [x] Validação dos resultados das ordenações.
 - [x] Apresentação dos resultados no terminal.
-- [x] Exportação dos resultados para CSV.
 - [x] Execução de testes controlados e análise dos resultados.
 
 ---

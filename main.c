@@ -31,16 +31,6 @@ int main(void)
     }
     apresentar_resultados(resultados);
 
-    printf("\nSalvar resultados em CSV? (1 = sim, 0 = não): ");
-    if (scanf("%d", &opcao) == 1 && opcao == 1) {
-        if (salvar_resultados_csv("resultados/benchmark.csv", resultados))
-            printf("Resultados salvos em resultados/benchmark.csv\n");
-        else {
-            free(dados);
-            return EXIT_FAILURE;
-        }
-    }
-
     free(dados);
     return EXIT_SUCCESS;
 }
