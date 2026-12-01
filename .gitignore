@@ -9,9 +9,7 @@
 *.so
 *.dylib
 
-# Arquivos temporários e estado local de IDEs/editores
-.idea/
-.vs/
+# Estado local do Code::Blocks e arquivos temporários do editor
 *.layout
 *.depend
 *.user

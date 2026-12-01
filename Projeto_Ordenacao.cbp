@@ -2,7 +2,7 @@
 <CodeBlocks_project_file>
 	<FileVersion major="1" minor="6" />
 	<Project>
-		<Option title="Projeto_Ordenacao" />
+		<Option title="Projeto Wesley" />
 		<Option pch_mode="2" />
 	<Option compiler="gcc" />
 		<Build>
@@ -13,9 +13,12 @@
 				<Option compiler="gcc" />
 				<Compiler>
 					<Add option="-std=c11" />
+					<Add option="-finput-charset=UTF-8" />
+					<Add option="-fexec-charset=UTF-8" />
 					<Add option="-Wall" />
 					<Add option="-Wextra" />
-					<Add option="-O2" />
+					<Add option="-O0" />
+					<Add option="-g" />
 				</Compiler>
 				<Linker />
 			</Target>
@@ -26,6 +29,8 @@
 				<Option compiler="gcc" />
 				<Compiler>
 					<Add option="-std=c11" />
+					<Add option="-finput-charset=UTF-8" />
+					<Add option="-fexec-charset=UTF-8" />
 					<Add option="-Wall" />
 					<Add option="-Wextra" />
 					<Add option="-O2" />
@@ -36,13 +41,29 @@
 		<Compiler>
 			<Add directory="." />
 		</Compiler>
-		<Unit filename="main.c" />
-		<Unit filename="dados.c" />
-		<Unit filename="insertion_sort.c" />
-		<Unit filename="heap_sort.c" />
-		<Unit filename="benchmark.c" />
-		<Unit filename="dados.h" />
-		<Unit filename="ordenacao.h" />
-		<Unit filename="benchmark.h" />
+		<Unit filename="main.c">
+			<Option virtualFolder="Sources" />
+		</Unit>
+		<Unit filename="dados.c">
+			<Option virtualFolder="Sources" />
+		</Unit>
+		<Unit filename="insertion_sort.c">
+			<Option virtualFolder="Sources" />
+		</Unit>
+		<Unit filename="heap_sort.c">
+			<Option virtualFolder="Sources" />
+		</Unit>
+		<Unit filename="benchmark.c">
+			<Option virtualFolder="Sources" />
+		</Unit>
+		<Unit filename="dados.h">
+			<Option virtualFolder="Headers" />
+		</Unit>
+		<Unit filename="ordenacao.h">
+			<Option virtualFolder="Headers" />
+		</Unit>
+		<Unit filename="benchmark.h">
+			<Option virtualFolder="Headers" />
+		</Unit>
 	</Project>
 </CodeBlocks_project_file>
