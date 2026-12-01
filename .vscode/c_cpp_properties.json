@@ -1,0 +1,27 @@
+{
+  "configurations": [
+    {
+      "name": "Linux GCC",
+      "includePath": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/**"
+      ],
+      "defines": [],
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "c11",
+      "intelliSenseMode": "linux-gcc-x64"
+    },
+    {
+      "name": "Windows MinGW GCC",
+      "includePath": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/**"
+      ],
+      "defines": [],
+      "compilerPath": "${env:MINGW_GCC}",
+      "cStandard": "c11",
+      "intelliSenseMode": "windows-gcc-x64"
+    }
+  ],
+  "version": 4
+}

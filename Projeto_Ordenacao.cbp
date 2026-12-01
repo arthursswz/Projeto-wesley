@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="Projeto_Ordenacao" />
+		<Option pch_mode="2" />
+	<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="ordenacao" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="$(PROJECT_DIR)" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-std=c11" />
+					<Add option="-Wall" />
+					<Add option="-Wextra" />
+					<Add option="-O2" />
+				</Compiler>
+				<Linker />
+			</Target>
+			<Target title="Release">
+				<Option output="ordenacao" prefix_auto="1" extension_auto="1" />
+				<Option working_dir="$(PROJECT_DIR)" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-std=c11" />
+					<Add option="-Wall" />
+					<Add option="-Wextra" />
+					<Add option="-O2" />
+				</Compiler>
+				<Linker />
+			</Target>
+		</Build>
+		<Compiler>
+			<Add directory="." />
+		</Compiler>
+		<Unit filename="main.c" />
+		<Unit filename="dados.c" />
+		<Unit filename="insertion_sort.c" />
+		<Unit filename="heap_sort.c" />
+		<Unit filename="benchmark.c" />
+		<Unit filename="dados.h" />
+		<Unit filename="ordenacao.h" />
+		<Unit filename="benchmark.h" />
+	</Project>
+</CodeBlocks_project_file>

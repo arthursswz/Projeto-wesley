@@ -1,0 +1,26 @@
+# Executáveis e arquivos de compilação gerados
+/ordenacao
+/ordenacao.exe
+*.exe
+*.o
+*.obj
+*.out
+*.dll
+*.so
+*.dylib
+
+# Arquivos temporários e estado local de IDEs/editores
+.idea/
+.vs/
+*.layout
+*.depend
+*.user
+*.suo
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+.#*
+.DS_Store
+Thumbs.db

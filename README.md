@@ -1,85 +1,143 @@
-# Comparação de Algoritmos de Ordenação em C
+# Projeto Wesley — comparação de algoritmos de ordenação
 
-Projeto acadêmico desenvolvido na disciplina de Estruturas de Dados, com o objetivo de implementar, executar e comparar o desempenho dos algoritmos **Insertion Sort** e **Heap Sort**, utilizando a linguagem C.
+## Apresentação
 
-O projeto utiliza um conjunto de 100.000 números inteiros e realiza testes com diferentes quantidades de elementos, permitindo observar na prática como a complexidade dos algoritmos influencia o tempo de execução.
+Este projeto acadêmico implementa e compara os algoritmos **Insertion Sort** e **Heap Sort** em C. O benchmark executa as duas ordenações sobre conjuntos com diferentes quantidades de elementos, mede o tempo de cada algoritmo e verifica se as saídas estão ordenadas e preservam os valores de entrada.
 
-## Objetivos
+O propósito é observar experimentalmente o comportamento dos algoritmos estudados em Estruturas de Dados. Os tempos são medidos durante cada execução e podem variar conforme o hardware, o sistema operacional e o compilador.
 
-- Implementar os algoritmos Insertion Sort e Heap Sort em C.
-- Aplicar modularização por meio de arquivos `.c` e `.h`.
-- Trabalhar com alocação dinâmica de memória.
-- Realizar benchmarks com diferentes tamanhos de entrada.
-- Medir e comparar o tempo de execução dos algoritmos.
-- Validar os resultados das ordenações.
+## Tecnologias utilizadas
 
-## Tecnologias e recursos utilizados
-
-- Linguagem C (padrão C11).
-- GCC (GNU Compiler Collection).
-- Visual Studio Code.
-- Bibliotecas padrão de C:
-  - `stdio.h`: entrada, saída e manipulação de arquivos.
-  - `stdlib.h`: alocação e liberação dinâmica de memória.
-  - `string.h`: operações de cópia e comparação de memória.
-  - `time.h`: medição do tempo de execução.
-  - `ctype.h`: classificação de caracteres.
+- Linguagem C, padrão C11;
+- GCC no Linux e MinGW GCC no Windows;
+- GNU Make, incluindo GNU Make compatível com MinGW no Windows;
+- Code::Blocks;
+- Visual Studio Code com a extensão C/C++ da Microsoft para IntelliSense e depuração.
 
 ## Estrutura do projeto
 
 ```text
 Projeto-wesley/
-│
-├── main.c
-├── dados.c
-├── dados.h
-├── insertion_sort.c
-├── heap_sort.c
-├── ordenacao.h
+├── .gitignore
+├── .vscode/
+│   ├── c_cpp_properties.json
+│   ├── launch.json
+│   └── tasks.json
+├── Projeto_Ordenacao.cbp
+├── README.md
 ├── benchmark.c
 ├── benchmark.h
-│
-└── dados/
-    └── numeros.txt
+├── dados.c
+├── dados.h
+├── dados/
+│   └── numeros.txt
+├── heap_sort.c
+├── insertion_sort.c
+├── makefile
+├── main.c
+└── ordenacao.h
 ```
 
-### Responsabilidade dos arquivos
+O executável (`ordenacao` no Linux ou `ordenacao.exe` no Windows) é gerado durante a compilação e não faz parte da estrutura de fontes.
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `main.c` | Menu principal, inicialização e controle do programa. |
-| `dados.c` | Leitura e validação dos dados do arquivo TXT. |
-| `dados.h` | Declaração da função de leitura. |
-| `insertion_sort.c` | Implementação do Insertion Sort. |
-| `heap_sort.c` | Implementação do Heap Sort. |
-| `ordenacao.h` | Declarações das funções de ordenação. |
-| `benchmark.c` | Execução dos testes, medição de tempo e validação. |
-| `benchmark.h` | Estrutura dos resultados e declarações das funções do benchmark. |
+| `main.c` | Apresenta o menu, carrega os dados e inicia o benchmark selecionado. |
+| `dados.c` | Implementa a leitura e validação dos inteiros do arquivo de entrada. |
+| `dados.h` | Define a quantidade de dados esperada e declara `ler_dados()`. |
+| `insertion_sort.c` | Implementa o Insertion Sort. |
+| `heap_sort.c` | Implementa o Heap Sort. |
+| `ordenacao.h` | Declara as funções dos algoritmos de ordenação. |
+| `benchmark.c` | Executa os dez casos, mede os tempos e valida as ordenações. |
+| `benchmark.h` | Define os resultados do benchmark e declara suas funções. |
+| `dados/numeros.txt` | Contém os 100.000 inteiros usados como entrada. |
+| `makefile` | Define a compilação, execução e limpeza para Linux e Windows com GNU Make. |
+| `Projeto_Ordenacao.cbp` | Projeto do Code::Blocks, com alvos Debug e Release. |
+| `.vscode/tasks.json` | Define as tarefas de compilação e execução do VS Code. |
+| `.vscode/launch.json` | Define as configurações de depuração do VS Code para Linux e Windows MinGW. |
+| `.vscode/c_cpp_properties.json` | Define os caminhos do compilador e as configurações de IntelliSense. |
+| `.gitignore` | Lista executáveis e arquivos temporários ignorados pelo Git. |
 
-## Funcionamento do projeto
+## Pré-requisitos
 
-### 1. Leitura dos dados
+### Linux
 
-O programa carrega os números inteiros armazenados em `dados/numeros.txt`.
+Instale e disponibilize no `PATH`:
 
-São esperados exatamente 100.000 números inteiros.
+- GCC;
+- GNU Make;
+- GDB, caso queira usar a depuração do VS Code.
 
-A função `ler_dados()` realiza:
+A configuração de IntelliSense fornecida usa `/usr/bin/gcc`. A depuração do VS Code usa `/usr/bin/gdb`.
 
-- Abertura do arquivo para leitura.
-- Alocação dinâmica de memória com `malloc()`.
-- Leitura dos números utilizando `fscanf()`.
-- Verificação de dados inválidos ou insuficientes.
-- Verificação de conteúdo extra após os números.
-- Liberação de memória em caso de erro.
-- Retorno do vetor contendo os dados.
+### Windows
 
-### 2. Preparação dos testes
+Instale e disponibilize no `PATH`:
 
-O benchmark realiza 10 testes, aumentando progressivamente a quantidade de elementos:
+- MinGW GCC;
+- MinGW GDB, para depuração;
+- GNU Make compatível com MinGW. A tarefa do VS Code chama `mingw32-make` no Windows.
 
-| Teste | Quantidade |
-|---|---:|
+O VS Code espera duas variáveis de ambiente para as configurações Windows:
+
+- `MINGW_GCC`: caminho completo para o executável `gcc.exe` do MinGW, utilizado em `.vscode/c_cpp_properties.json`;
+- `MINGW_GDB`: caminho completo para o executável `gdb.exe` do MinGW, utilizado em `.vscode/launch.json`.
+
+Configure essas variáveis no ambiente do Windows com os caminhos da instalação existente e reinicie o VS Code para que ele as reconheça. O executável do GNU Make também precisa estar acessível pelo `PATH` para que a tarefa `mingw32-make` seja localizada.
+
+## Como compilar e executar pelo terminal
+
+Execute os comandos a partir da raiz do repositório, onde está o arquivo `makefile`. O programa abre `dados/numeros.txt` usando um caminho relativo à pasta de trabalho atual.
+
+### Linux
+
+```bash
+make
+make run
+make clean
+```
+
+`make` compila com `gcc -std=c11 -Wall -Wextra -O2` e gera `ordenacao`. `make run` compila se necessário e executa o programa. `make clean` remove o executável Linux.
+
+### Windows com GNU Make/MinGW
+
+No prompt ou terminal em que `mingw32-make` e MinGW GCC estejam disponíveis no `PATH`, execute:
+
+```text
+mingw32-make
+mingw32-make run
+mingw32-make clean
+```
+
+O Makefile detecta o ambiente Windows por `OS=Windows_NT`, gera `ordenacao.exe`, executa esse arquivo pelo alvo `run` e o remove pelo alvo `clean`.
+
+## Como utilizar no Visual Studio Code
+
+1. Abra a pasta raiz do repositório no VS Code; não abra somente um arquivo-fonte.
+2. Instale a extensão **C/C++** da Microsoft.
+3. No Linux, selecione a configuração de IntelliSense **Linux GCC**. No Windows, selecione **Windows MinGW GCC** e configure `MINGW_GCC` conforme os pré-requisitos.
+4. Para compilar, use a tarefa padrão **C: build (debug)** (por exemplo, com `Ctrl+Shift+B`). Ela chama `make` no Linux e `mingw32-make` no Windows, a partir da pasta do projeto. A tarefa passa `-B` e `CFLAGS=-std=c11 -Wall -Wextra -O2 -g` para forçar a compilação com símbolos de depuração.
+5. Para compilar e executar pela tarefa, selecione **C: run** em *Terminal > Run Task*. Ela depende de **C: build (debug)** e chama `make run` ou `mingw32-make run`.
+6. Para depurar, escolha **C: debug (Linux)** ou **C: debug (Windows MinGW)** na área *Run and Debug*. A configuração chama a tarefa **C: build (debug)** antes de iniciar. A configuração Windows usa `MINGW_GDB`; a configuração Linux aponta para `/usr/bin/gdb`.
+
+As configurações de lançamento usam a raiz do projeto como diretório de trabalho, necessária para a localização relativa de `dados/numeros.txt`.
+
+## Como utilizar no Code::Blocks
+
+1. Abra `Projeto_Ordenacao.cbp`.
+2. Selecione ou configure uma instalação do compilador GCC adequada ao sistema. No Windows, use uma instalação MinGW GCC.
+3. Compile com **Build** ou pressione **F9**. O projeto define os alvos **Debug** e **Release**, ambos com C11, `-Wall`, `-Wextra` e `-O2`.
+4. Execute o programa pelo comando **Run** do Code::Blocks.
+5. Mantenha o diretório de trabalho do alvo como a pasta do projeto (`$(PROJECT_DIR)`). Essa configuração permite ao programa localizar `dados/numeros.txt`.
+
+## Dados de entrada e benchmark
+
+O arquivo `dados/numeros.txt` fornece os 100.000 números inteiros utilizados pelo programa. Ao escolher a opção `1` no menu, `main.c` chama `ler_dados()` com esse caminho e com a quantidade `QUANTIDADE_DADOS`. A função em `dados.c` lê exatamente essa quantidade; se os dados forem insuficientes, inválidos ou tiverem conteúdo não branco extra, informa erro e retorna falha. O caminho é relativo à pasta de trabalho, por isso execute o programa a partir da raiz do projeto.
+
+O benchmark executa dez casos, usando prefixos do mesmo vetor de entrada:
+
+| Caso | Elementos |
+|---:|---:|
 | 1 | 10.000 |
 | 2 | 20.000 |
 | 3 | 30.000 |
@@ -91,177 +149,4 @@ O benchmark realiza 10 testes, aumentando progressivamente a quantidade de eleme
 | 9 | 90.000 |
 | 10 | 100.000 |
 
-Para cada teste, são criados dois vetores independentes:
-
-- Um para o Insertion Sort.
-- Outro para o Heap Sort.
-
-Ambos recebem cópias idênticas do mesmo prefixo do vetor original.
-
-As cópias são preparadas antes da medição de tempo, garantindo que o tempo de preparação dos dados não interfira na medição dos algoritmos.
-
-### 3. Medição de desempenho
-
-A medição é realizada utilizando `clock()` e `CLOCKS_PER_SEC`, disponíveis em `time.h`.
-
-O programa registra o início e o fim da execução de cada algoritmo e calcula o tempo em segundos.
-
-A fórmula utilizada é:
-
-```c
-tempo = (double)(fim - inicio) / CLOCKS_PER_SEC;
-```
-
-A medição considera somente a execução da função de ordenação. A preparação dos vetores e as validações são realizadas fora do intervalo medido.
-
-**Observação:** `clock()` mede tempo de CPU, não necessariamente o tempo real decorrido no relógio.
-
-### 4. Validação das ordenações
-
-O projeto utiliza duas verificações para cada algoritmo.
-
-**`esta_ordenado()`**
-
-Verifica se os elementos estão organizados em ordem crescente, comparando cada elemento com o anterior.
-
-**`mesmos_elementos()`**
-
-Verifica se o algoritmo preservou todos os valores originais.
-
-Para isso, são criadas cópias dos vetores, que são ordenadas e posteriormente comparadas utilizando `memcmp()`.
-
-Dessa forma, o projeto verifica duas propriedades:
-
-- Os números estão em ordem crescente?
-- Todos os elementos originais foram preservados?
-
-Uma ordenação somente é considerada válida quando as duas condições são verdadeiras.
-
-### 5. Armazenamento dos resultados
-
-Os resultados são armazenados na estrutura `ResultadoBenchmark`, que contém:
-
-- Quantidade de elementos.
-- Tempo de execução do Insertion Sort.
-- Tempo de execução do Heap Sort.
-- Indicador de validade do Insertion Sort.
-- Indicador de validade do Heap Sort.
-
-Os resultados são apresentados no terminal ao final da execução dos testes.
-
-## Complexidade dos algoritmos
-
-### Insertion Sort
-
-Algoritmo que organiza os elementos por inserção, construindo progressivamente uma sequência ordenada.
-
-- Melhor caso: O(n).
-- Caso médio: O(n²).
-- Pior caso: O(n²).
-
-Seu desempenho tende a piorar significativamente conforme o tamanho da entrada aumenta.
-
-### Heap Sort
-
-Algoritmo baseado na estrutura de dados Heap, utilizando as propriedades de uma árvore binária representada em vetor.
-
-- Melhor caso: O(n log n).
-- Caso médio: O(n log n).
-- Pior caso: O(n log n).
-
-Apresenta desempenho mais eficiente para conjuntos maiores de dados, considerando as complexidades assintóticas.
-
-## Resultados experimentais
-
-A tabela apresenta os tempos médios registrados nos testes controlados, em segundos.
-
-| Elementos | Insertion Sort | Heap Sort |
-|---:|---:|---:|
-| 10.000 | 0,006422 | 0,000543 |
-| 20.000 | 0,025634 | 0,001157 |
-| 30.000 | 0,062327 | 0,001810 |
-| 40.000 | 0,102570 | 0,002444 |
-| 50.000 | 0,159577 | 0,003119 |
-| 60.000 | 0,235887 | 0,003819 |
-| 70.000 | 0,315736 | 0,004504 |
-| 80.000 | 0,427235 | 0,005244 |
-| 90.000 | 0,543434 | 0,006070 |
-| 100.000 | 0,653370 | 0,006625 |
-
-### Análise dos resultados
-
-Os resultados demonstram uma diferença significativa de desempenho entre os dois algoritmos.
-
-Com 100.000 elementos:
-
-- Insertion Sort: aproximadamente 0,653370 segundos.
-- Heap Sort: aproximadamente 0,006625 segundos.
-
-O Heap Sort apresentou desempenho aproximadamente 98,6 vezes mais rápido nessa execução de referência.
-
-O crescimento do tempo do Insertion Sort é compatível com sua complexidade quadrática O(n²), enquanto o Heap Sort apresenta crescimento compatível com O(n log n).
-
-Os tempos podem variar de acordo com o hardware, sistema operacional e condições de execução.
-
-## Compilação e execução
-
-O projeto utiliza o GCC para compilar todos os arquivos-fonte.
-
-No terminal, dentro da pasta raiz do projeto, execute:
-
-**Compilar:**
-
-```bash
-gcc -std=c11 -Wall -Wextra -O2 main.c dados.c insertion_sort.c heap_sort.c benchmark.c -o ordenacao
-```
-
-**Executar:**
-
-```bash
-./ordenacao
-```
-
-### Opções de execução
-
-Ao iniciar, o programa apresenta um menu para executar o benchmark ou encerrar a aplicação.
-
-Após a execução dos testes, os resultados são apresentados no terminal.
-
-**Pré-requisitos:**
-- GCC instalado.
-- Arquivo `dados/numeros.txt` disponível.
-
-## Conceitos de C trabalhados
-
-Durante o desenvolvimento, foram aplicados conceitos importantes da linguagem:
-
-- Modularização com arquivos `.c` e `.h`.
-- Ponteiros e passagem de vetores para funções.
-- `const` e proteção contra modificações indevidas.
-- Alocação dinâmica com `malloc()`.
-- Liberação de memória com `free()`.
-- Manipulação de arquivos com `fopen()`, `fscanf()`, `fgetc()` e `fclose()`.
-- Cópia e comparação de memória com `memcpy()` e `memcmp()`.
-- Estruturas (`struct`).
-- Laços de repetição e condições.
-- Medição de tempo com `clock()`.
-- Validação de dados e tratamento de erros.
-
-## Status do desenvolvimento
-
-- [x] Implementação do Insertion Sort.
-- [x] Implementação do Heap Sort.
-- [x] Modularização do projeto.
-- [x] Leitura e validação dos dados em TXT.
-- [x] Alocação dinâmica dos vetores.
-- [x] Preparação dos testes de 10.000 a 100.000 elementos.
-- [x] Medição do tempo de execução.
-- [x] Validação dos resultados das ordenações.
-- [x] Apresentação dos resultados no terminal.
-- [x] Execução de testes controlados e análise dos resultados.
-
----
-
-**Projeto acadêmico — Estruturas de Dados**
-
-Desenvolvido em linguagem C com foco na implementação, modularização, análise de complexidade e comparação experimental de algoritmos de ordenação.
+Para cada tamanho, o programa prepara cópias idênticas para os algoritmos, mede separadamente a ordenação com `clock()` e apresenta os tempos em segundos no terminal. Também verifica se cada vetor está em ordem crescente e contém os mesmos valores do prefixo original. O tempo observado depende do hardware, sistema operacional, compilador e condições da execução; por isso, os valores devem ser interpretados como resultados da execução local.
